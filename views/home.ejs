@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Лабораторная 4 — SQL Injection</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 1000px; margin: 40px auto; padding: 0 16px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .card { border: 1px solid #ddd; border-radius: 10px; padding: 20px; }
+    input { width: 100%; padding: 8px; margin: 8px 0; }
+    button { padding: 8px 12px; }
+    code { background: #f3f3f3; padding: 2px 6px; border-radius: 4px; display:inline-block; margin-top:4px; }
+  </style>
+</head>
+<body>
+  <h1>Лабораторная работа 4 — SQL Injection</h1>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Уязвимая версия</h2>
+      <form action="/vulnerable" method="GET">
+        <label>Имя пользователя:</label>
+        <input type="text" name="username" placeholder="admin" required>
+        <button type="submit">Искать</button>
+      </form>
+      <p>Пример атаки:</p>
+      <code>' OR 1=1 --</code><br>
+      <code>' UNION SELECT id, username, password, is_admin FROM users --</code>
+    </div>
+
+    <div class="card">
+      <h2>Защищённая версия</h2>
+      <form action="/secure" method="GET">
+        <label>Имя пользователя:</label>
+        <input type="text" name="username" placeholder="admin" required>
+        <button type="submit">Искать</button>
+      </form>
+      <p>Здесь используются параметризованные запросы и валидация.</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px;">
+    <h2>Логи запросов</h2>
+    <a href="/logs">Открыть логи</a>
+  </div>
+</body>
+</html>

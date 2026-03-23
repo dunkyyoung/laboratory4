@@ -1,0 +1,16 @@
+{
+  "name": "lab4-sqli-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lab 4: SQL injection vulnerable and protected Node.js + Express + SQLite app",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "sqlite3": "^5.1.7"
+  }
+}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title><%= title %></title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 1000px; margin: 40px auto; padding: 0 16px; }
+    table { border-collapse: collapse; width: 100%; margin-top: 16px; }
+    th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+    th { background: #f5f5f5; }
+    code { background: #f3f3f3; padding: 6px 8px; border-radius: 6px; display:block; }
+  </style>
+</head>
+<body>
+  <a href="/">← Назад</a>
+  <h1><%= title %></h1>
+  <p><b>Поиск по:</b> <%= username %></p>
+  <p><b>SQL-запрос:</b></p>
+  <code><%= sql %></code>
+
+  <h2>Результаты:</h2>
+  <% if (rows.length === 0) { %>
+    <p>Ничего не найдено.</p>
+  <% } else { %>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Username</th>
+          <th>Password</th>
+          <th>is_admin</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% rows.forEach(row => { %>
+          <tr>
+            <td><%= row.id %></td>
+            <td><%= row.username %></td>
+            <td><%= row.password %></td>
+            <td><%= row.is_admin %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+</body>
+</html>
